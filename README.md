@@ -300,4 +300,4 @@ This project is for educational and research purposes.
 
 ## Author
 
-Created with Claude Code assistance for 2D materials bandgap calculations.
+Created with Claude Code assistance OF NGUYEN ANH for 2D materials bandgap calculations.
