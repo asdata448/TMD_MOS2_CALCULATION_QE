@@ -1,0 +1,81 @@
+&CONTROL
+  ! Loại tính toán: scf = Self-Consistent Field (tìm electron density tự hòa hợp)
+  calculation = 'scf'
+
+  ! Chạy lại từ đầu, không dùng dữ liệu cũ
+  restart_mode = 'from_scratch'
+
+  ! Thư mục chứa pseudopotential files
+  pseudo_dir = './SSSP_1.3.0_PBE_efficiency/'
+
+  ! Thư mục chứa output tạm thời (wavefunctions, charge density, etc.)
+  outdir = './tmp/'
+
+  ! Prefix cho các file output (tmp/mos2.wfc, tmp/mos2.save, etc.)
+  prefix = 'mos2'
+/
+
+&SYSTEM
+  ! ibrav = 0: Tự định nghĩa lattice vectors (free crystal structure)
+  !               ibrav=1: cubic, ibrav=2: fcc, ibrav=3: bcc, etc.
+  ibrav = 0
+
+  ! nat: Số lượng nguyên tử trong cell (MoS2 monolayer có 3 atoms: 1 Mo + 2 S)
+  nat = 3
+
+  ! ntyp: Số loại nguyên tử khác nhau (Mo và S = 2 types)
+  ntyp = 2
+
+  ! ecutwfc: Cutoff energy cho wavefunction (Ry)
+  !          50 Ry = ~680 eV - đủ accuracy cho PBE calculation
+  !          Tăng lên → chính xác hơn nhưng chậm hơn
+  ecutwfc = 50.0
+
+  ! ecutrho: Cutoff energy cho charge density
+  !           Thường = 4×ecutwfc cho USPP pseudopotential
+  ecutrho = 200.0
+
+  ! occupations: 'fixed' = semiconductor/metal (không smearing)
+  !               'smearing' = metal (dùng Gaussian/Methfessel-Paxton)
+  occupations = 'fixed'
+/
+
+&ELECTRONS
+  ! conv_thr: Ngưỡng convergence cho SCF (Ry)
+  !            1.0d-8 = 10^-8 Ry - khá chặt
+  !            Tăng lên → nhanh hơn nhưng kém chính xác hơn
+  conv_thr = 1.0d-8
+
+  ! mixing_beta: Hệ số mixing cho electron density (0-1)
+  !              0.7: giá trị phổ biến, balance giữa tốc độ và stability
+  !              Gần 1 → nhanh hơn nhưng có thể oscillate
+  mixing_beta = 0.7
+/
+
+! Pseudopotential files: Element  Atomic_mass  Pseudopotential_file
+!                         ↓        ↓            ↓
+ATOMIC_SPECIES
+Mo  95.95  Mo_ONCV_PBE-1.0.oncvpsp.upf
+S   32.07  s_pbe_v1.4.uspp.F.UPF
+
+! Tọa độ nguyên tử (đơn vị crystal/fractional coordinates)
+! Mo ở giữa (z=0.5), 2 atom S ở 2 bên (z=0.62 và z=0.38)
+ATOMIC_POSITIONS crystal
+Mo   0.33333333   0.66666667   0.50000000
+S    0.33333333   0.66666667   0.62111111
+S    0.33333333   0.66666667   0.37888889
+
+! K-points grid cho Brillouin zone sampling
+! 9 9 1: 9×9×1 grid (monolayer nên z=1)
+! 0 0 0: shift = (0,0,0) - Gamma-centered grid
+K_POINTS automatic
+9 9 1 0 0 0
+
+! Lattice vectors (đơn vị Angstrom)
+! Vector a: 3.19 Å theo trục x
+! Vector b: -1.595 Å (x), 2.763 Å (y) - 120° angle
+! Vector c: 25 Å vacuum layer theo trục z (tránh interaction giữa periodic images)
+CELL_PARAMETERS angstrom
+   3.19000000   0.00000000   0.00000000
+  -1.59500000   2.76258661   0.00000000
+   0.00000000   0.00000000  25.00000000

@@ -1,0 +1,45 @@
+&CONTROL
+  calculation = 'bands'
+  restart_mode = 'from_scratch'
+  pseudo_dir = './SSSP_1.3.0_PBE_efficiency/'
+  outdir = './tmp/'
+  prefix = 'mos2'
+/
+
+&SYSTEM
+  ibrav = 0
+  nat = 3
+  ntyp = 2
+  ecutwfc = 60.0
+  ecutrho = 480.0
+  occupations = 'fixed'
+  degauss = 0.01
+/
+
+&ELECTRONS
+  conv_thr = 1.0d-10
+  mixing_beta = 0.7
+/
+
+ATOMIC_SPECIES
+Mo  95.95  Mo_ONCV_PBE-1.0.oncvpsp.upf
+S   32.07  s_pbe_v1.4.uspp.F.UPF
+
+ATOMIC_POSITIONS crystal
+Mo   0.33333333   0.66666667   0.50000000
+S    0.33333333   0.66666667   0.62111111
+S    0.33333333   0.66666667   0.37888889
+
+K_POINTS crystal
+6
+Gamma  0.00000000  0.00000000  0.00000000  1.00000000
+M     0.50000000  0.00000000  0.00000000  1.00000000
+K     0.33333333  0.33333333  0.00000000  1.00000000
+Gamma  0.00000000  0.00000000  0.00000000  1.00000000
+K     0.66666667  0.33333333  0.00000000  1.00000000
+M     0.50000000  0.00000000  0.00000000  1.00000000
+
+CELL_PARAMETERS angstrom
+   3.19000000   0.00000000   0.00000000
+  -1.59500000   2.76258661   0.00000000
+   0.00000000   0.00000000  25.00000000

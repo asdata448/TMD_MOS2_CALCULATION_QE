@@ -1,0 +1,30 @@
+# Quantum ESPRESSO output files
+*.out
+*.wfc
+*.save/
+tmp/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Plot outputs (optional - comment out if you want to commit plots)
+*.png
+*.pdf
+*.dat
+*.dat.gnu
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Large pseudopotential files (optional - uncomment if you don't want to commit them)
+# SSSP_1.3.0_PBE_efficiency/
+# pseudo/

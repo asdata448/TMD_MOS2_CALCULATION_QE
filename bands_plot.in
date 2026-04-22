@@ -1,0 +1,11 @@
+&BANDS
+  prefix = 'mos2'
+  outdir = './tmp/'
+  filband = 'mos2_bands.dat'
+  filpdos = 'mos2_pdos.dat'
+/
+
+&PLOT
+  nplot = 1
+  fileout = 'mos2_bands.dat.gnu'
+/
